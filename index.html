@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday sayangku</title>
+    
+    <!-- FONT MEWAH: Cormorant Garamond & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- CAHAYA LATAR (AMBIENT GLOW) -->
+    <div class="ambient-lights">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    
+    <!-- CANVAS PERCIKAN KELAP-KELIP ELEGAN -->
+    <canvas id="ambient-sparkles"></canvas>
+
+    <!-- SECTION 1: OPENING CINEMATIC -->
+    <div id="opening-screen" class="screen flex-center">
+        <!-- Step 1 -->
+        <div id="step-1" class="opening-content text-center">
+            <h2 id="teks-pembuka" class="luxury-title blur-reveal">...</h2>
+            <button id="btn-buka" class="btn-luxury mt-2 blur-reveal" style="animation-delay: 0.5s;">Next</button>
+        </div>
+        
+        <!-- Step 2 -->
+        <div id="step-2" class="opening-content text-center" style="display: none; opacity: 0; transform: scale(0.95); transition: all 1s ease;">
+            <h2 id="teks-siap" class="luxury-title italic">...</h2>
+            <button id="btn-pencet" class="btn-luxury mt-2">Open</button>
+        </div>
+    </div>
+
+    <!-- MAIN WEBSITE -->
+    <div id="main-content" style="display: none; opacity: 0; transition: opacity 2s ease;">
+
+        <!-- Audio -->
+        <div class="music-controller luxury-glass">
+            <i class="ph ph-speaker-high"></i>
+            <button id="btn-music"><i class="ph ph-pause"></i></button>
+        </div>
+        <audio id="bg-music" loop></audio>
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="min-h-screen flex-center relative">
+            <div class="hero-content text-center scroll-blur">
+                <div class="image-frame mb-2">
+                    <img id="foto-utama" src="" alt="Hero">
+                </div>
+                <p class="subtitle tracking-wide uppercase">Happy Birthday</p>
+                <h1 id="nama-hero" class="huge-title italic"></h1>
+                <p id="umur-hero" class="subtitle-small mt-1"></p>
+            </div>
+            
+            <div id="scroll-indicator" class="scroll-indicator">
+                <span class="tracking-wide">Scroll</span>
+                <div class="line-down"></div>
+            </div>
+        </section>
+
+        <!-- DATE SECTION -->
+        <section class="py-section flex-center text-center scroll-blur">
+            <p class="subtitle tracking-wide uppercase mb-1">A Special Day</p>
+            <h2 id="tanggal-ultah" class="luxury-title italic"></h2>
+        </section>
+
+        <!-- SECRET VAULT (BATAS AKHIR SEBELUM DIBUKA) -->
+        <section id="vault-section" class="py-section scroll-blur relative flex-center min-h-screen">
+            <div id="lock-screen" class="luxury-glass p-3 text-center transition-smooth" style="width: 100%; max-width: 380px; margin: 0 auto;">
+                <i class="ph ph-lock-key huge-title mb-1" style="font-size: 2.2rem; color: var(--primary);"></i>
+                <h2 class="luxury-title italic mb-1">Secret Vault</h2>
+                <p id="pin-hint" class="subtitle-small tracking-wide uppercase mb-2"></p>
+                
+                <!-- Display 6 Titik Digit -->
+                <div id="pin-display" class="pin-display mb-2">
+                    <span class="digit"></span>
+                    <span class="digit"></span>
+                    <span class="digit"></span>
+                    <span class="digit"></span>
+                    <span class="digit"></span>
+                    <span class="digit"></span>
+                </div>
+
+                <!-- Keypad -->
+                <div class="keypad">
+                    <div class="key">1</div><div class="key">2</div><div class="key">3</div>
+                    <div class="key">4</div><div class="key">5</div><div class="key">6</div>
+                    <div class="key">7</div><div class="key">8</div><div class="key">9</div>
+                    <div class="key empty-key"></div>
+                    <div class="key">0</div>
+                    <div class="key clear-key"><i class="ph ph-backspace"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- BUNGKUSAN KONTEN TERKUNCI (TERSEMBUNYI TOTAL)          -->
+        <!-- ====================================================== -->
+        <div id="locked-content" style="display: none; opacity: 0; transition: opacity 1s ease;">
+
+            <!-- 1. SURAT UNTUK SIVA -->
+            <section class="py-section scroll-blur flex-center relative">
+                <!-- BINTANG TERSEMBUNYI #1 -->
+                <i class="ph-fill ph-star hidden-star" style="top: 15px; right: 20px;" data-index="0"></i>
+
+                <div class="luxury-glass p-3 text-center" style="width: 100%; max-width: 500px;">
+                    <h2 class="luxury-title italic text-center mb-2">A Letter for You</h2>
+                    <p id="pesan-ultah" class="body-text" style="text-align: justify;"></p>
+                </div>
+            </section>
+
+            <!-- 2. GALLERY SECTION (DENGAN KARTU GOSOK) -->
+            <section class="py-section scroll-blur relative">
+                <!-- BINTANG TERSEMBUNYI #2 -->
+                <i class="ph-fill ph-star hidden-star" style="top: 10px; left: 15px;" data-index="1"></i>
+
+                <h2 class="luxury-title italic text-center mb-2">Moments</h2>
+                
+                <!-- Pembungkus Scratch Card -->
+                <div id="scratch-wrapper-moments" class="scratch-wrapper" style="width: 100%; max-width: 350px; margin: 0 auto; transition: opacity 0.5s ease;">
+                    <div class="scratch-container luxury-glass" style="width: 100%; height: 60vh; min-height: 400px; position: relative;">
+                        <div class="scratch-content flex-center text-center">
+                            <h3 class="luxury-title italic" style="font-size: 1.5rem; margin-bottom: 5px;">Our Memories</h3>
+                            <p class="body-text" style="font-size: 0.9rem;">Tunggu sebentar...</p>
+                        </div>
+                        <canvas id="scratch-pad"></canvas>
+                    </div>
+                    <div class="swipe-hint subtitle-small mt-2 text-center">Usap layar untuk melihat foto kita</div>
+                </div>
+
+                <!-- Gallery Wrapper (Muncul setelah digosok) -->
+                <div id="gallery-wrapper" style="display: none; opacity: 0; transition: opacity 1s ease; margin-top: 15px;">
+                    <div id="gallery-grid" class="masonry-grid"></div>
+                </div>
+            </section>
+
+            <!-- 3. TIMELINE SECTION -->
+            <section class="py-section scroll-blur relative">
+                <!-- BINTANG TERSEMBUNYI #3 -->
+                <i class="ph-fill ph-star hidden-star" style="top: 20px; right: 15px;" data-index="2"></i>
+
+                <h2 class="luxury-title italic text-center mb-2">Our Story</h2>
+                <div id="timeline-container" class="timeline-luxury"></div>
+            </section>
+
+         <!-- 4. WISHES SECTION -->
+    <section class="py-section scroll-blur relative text-center">
+        <!-- BINTANG TERSEMBUNYI #4 -->
+        <i class="ph-fill ph-star hidden-star" style="bottom: 15px; left: 20px;" data-index="3"></i>
+        
+        <!-- BUNGKUS JUDUL DAN INSTRUKSI DI SINI -->
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; margin-bottom: 2rem; position: relative; z-index: 10;">
+            <h2 class="luxury-title italic" style="margin: 0 0 8px 0;">Wishessss</h2>
+            
+            <p class="subtitle-small tracking-wide uppercase pulse-hint" style="margin: 0; color: var(--primary); opacity: 0.8; text-align: center;">
+                ✨ Cari Bintangnya harus dari Atas Yaaaa !!!! ✨
+            </p>
+        </div>
+
+        <!-- CONTAINER KARTU UCAPAN (JANGAN DIHAPUS) -->
+        <div id="wishes-container" class="wishes-grid"></div>
+    </section>
+
+            <!-- 5. CANDLE SECTION -->
+            <section class="min-h-screen flex-center text-center scroll-blur relative">
+                <!-- BINTANG TERSEMBUNYI #5 -->
+                <i class="ph-fill ph-star hidden-star" style="top: 40px; left: 25px;" data-index="4"></i>
+
+                <h2 class="luxury-title italic mb-1">Make a Wish</h2>
+                <p class="body-text mb-2 opacity-70">Blow your microphone, or tap the candle.</p>
+                
+                <div class="cake-container mb-2">
+                    <div class="candle" id="candle">
+                        <div class="flame" id="flame"></div>
+                    </div>
+                    <div class="cake-base">🎂</div>
+                </div>
+                
+                <div id="after-wish" style="display: none;" class="mt-2 transition-smooth">
+                    <h3 class="luxury-title italic mb-1">Wish Granted ✨</h3>
+                    <p id="pesan-setelah-lilin" class="body-text"></p>
+                </div>
+            </section>
+
+            <!-- 6. FINAL SECTION -->
+            <section class="py-section flex-center text-center scroll-blur mt-2 mb-2">
+                <h2 id="pesan-terakhir" class="luxury-title italic mb-1"></h2>
+                <h1 id="nama-final" class="huge-title mb-2" style="color: var(--primary);"></h1>
+                <p class="subtitle-small uppercase tracking-wide">With Love,</p>
+                <p id="nama-pengirim" class="body-text italic mt-1"></p>
+            </section>
+
+        </div> <!-- PENUTUP LOCKED CONTENT -->
+    </div> <!-- PENUTUP MAIN CONTENT -->
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox flex-center" style="display: none;">
+        <span class="close-lightbox">&times;</span>
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-caption" class="luxury-title italic mt-2"></p>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- POPUP BINTANG TERSEMBUNYI & VOUCHER        -->
+    <!-- ========================================== -->
+    
+    <!-- Modal Alasan Bintang -->
+    <div id="star-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content luxury-glass text-center">
+            <h3 class="luxury-title italic mb-1">You found a star! ✨</h3>
+            <p id="star-reason" class="body-text mb-2"></p>
+            <button id="close-star-modal" class="btn-luxury" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Tutup</button>
+        </div>
+    </div>
+
+  <!-- Final Wishes Modal -->
+    <div id="voucher-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content luxury-glass text-center" style="border: 1px solid var(--primary); padding: 2.5rem 2rem;">
+            <h2 class="luxury-title italic mb-1" style="font-size: 2.2rem;">Teruntuk Kamu pacarku Siva</h2>
+            
+            <p class="body-text mb-2" style="font-size: 0.95rem; line-height: 1.8; color: var(--primary); margin-top: 1rem;">
+                Selamat ulang tahun, sayang! Terima kasih sudah hadir dan selalu membawa hangat di setiap hariku. Semoga di usiamu yang baru ini, segala impianmu perlahan terwujud, harimu dipenuhi tawa, dan kita bisa terus melangkah bersama. I love you! 🤍
+            </p>
+            
+            <button id="close-voucher-modal" class="btn-luxury" style="width: 100%; border-radius: 50px; margin-top: 1rem;">
+                Terima Kasih 🤍
+            </button>
+        </div>
+    </div>
+
+
+    <script src="data.js?v=2"></script>
+<script src="script.js?v=2"></script>
+    
+</body>
+</html>
